@@ -1,0 +1,122 @@
+.process-section {
+  background-color: var(--bg-color);
+  overflow: hidden;
+}
+
+.timeline-container {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 2px;
+  height: 100%;
+  background-color: var(--border-color);
+  z-index: 1;
+}
+
+.timeline-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.timeline-step {
+  display: flex;
+  position: relative;
+  z-index: 2;
+  gap: 1.5rem;
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  background-color: white;
+  border: 2px solid var(--secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--secondary);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px white;
+  transition: all 0.3s ease;
+}
+
+.timeline-step:hover .step-number {
+  background-color: var(--secondary);
+  color: white;
+  transform: scale(1.1);
+}
+
+.step-content {
+  background-color: var(--bg-light);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  flex-grow: 1;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.timeline-step:hover .step-content {
+  box-shadow: var(--shadow-md);
+  border-color: var(--secondary);
+}
+
+.step-title {
+  font-size: 1.125rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.step-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 768px) {
+  .timeline-line {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .timeline-step {
+    width: 50%;
+    gap: 2rem;
+  }
+  
+  .timeline-step:nth-child(odd) {
+    align-self: flex-start;
+    padding-right: 2rem;
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+  
+  .timeline-step:nth-child(even) {
+    align-self: flex-end;
+    padding-left: 2rem;
+  }
+  
+  .timeline-step:nth-child(odd) .step-number {
+    position: absolute;
+    right: -25px;
+  }
+  
+  .timeline-step:nth-child(even) .step-number {
+    position: absolute;
+    left: -25px;
+  }
+  
+  .step-content {
+    width: 100%;
+  }
+}

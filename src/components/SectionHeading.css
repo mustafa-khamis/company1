@@ -1,0 +1,33 @@
+.section-heading {
+  margin-bottom: 3rem;
+}
+
+.section-heading .subtitle {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--secondary);
+  margin-bottom: 0.75rem;
+}
+
+.section-heading .title {
+  font-size: 2.25rem;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.section-heading.light-mode .subtitle {
+  color: var(--accent);
+}
+
+.section-heading.light-mode .title {
+  color: white;
+}
+
+@media (min-width: 768px) {
+  .section-heading .title {
+    font-size: 2.75rem;
+  }
+}
